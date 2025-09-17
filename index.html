@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💕 Đố vui kiếm quà 💕</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ffb3ba 0%, #ffdfba 25%, #ffffba 50%, #baffc9 75%, #bae1ff 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .title {
+      text-align: center;
+      color: #d81b60;
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 6px rgba(216, 27, 96, 0.3);
+      animation: heartbeat 2s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      50%,
+      100% {
+        transform: scale(1);
+      }
+
+      25% {
+        transform: scale(1.05);
+      }
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #c2185b;
+      font-size: 1.3rem;
+      font-style: italic;
+      margin-bottom: 30px;
+    }
+
+    .progress-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      margin: 0 3px;
+      transition: all 0.4s ease;
+      border: 3px solid #f06292;
+      position: relative;
+    }
+
+    .progress-dot::after {
+      content: '💖';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .progress-dot.completed {
+      background-color: #e91e63;
+      border-color: #e91e63;
+      box-shadow: 0 0 15px rgba(233, 30, 99, 0.5);
+    }
+
+    .progress-dot.completed::after {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .progress-dot.current {
+      background-color: #f06292;
+      transform: scale(1.3);
+      box-shadow: 0 0 20px rgba(240, 98, 146, 0.7);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .progress-dot.pending {
+      background-color: #fce4ec;
+      border-color: #f8bbd9;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 20px rgba(240, 98, 146, 0.7);
+      }
+
+      50% {
+        box-shadow: 0 0 30px rgba(240, 98, 146, 0.9);
+      }
+    }
+
+    .puzzle-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 228, 236, 0.9) 100%);
+      border-radius: 25px;
+      padding: 35px;
+      box-shadow: 0 15px 40px rgba(233, 30, 99, 0.15);
+      border: 3px solid #f8bbd9;
+      margin-bottom: 20px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .puzzle-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 182, 193, 0.1), transparent);
+      transform: rotate(45deg);
+      transition: transform 0.6s ease;
+    }
+
+    .puzzle-card:hover::before {
+      transform: rotate(45deg) translate(25%, 25%);
+    }
+
+    .puzzle-number {
+      text-align: center;
+      color: #ad1457;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    .question-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 25px;
+      border: 2px solid #f8bbd9;
+      box-shadow: 0 5px 15px rgba(233, 30, 99, 0.1);
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #424242;
+      text-align: center;
+    }
+
+    .hint-section {
+      text-align: center;
+      margin-bottom: 25px;
+      padding: 20px;
+      background: rgba(233, 30, 99, 0.08);
+      border-radius: 15px;
+      display: block;
+      border: 2px dashed #f06292;
+    }
+
+    .hint-label {
+      color: #c2185b;
+      font-weight: bold;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .hint-display {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.3em;
+      align-items: center;
+      max-width: 100%;
+      margin: 0 auto;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      font-family: 'Courier New', monospace;
+      font-size: 2rem;
+      letter-spacing: 0.2em;
+      color: #ad1457;
+      font-weight: bold;
+    }
+
+    .hint-char {
+      margin: 0 0.05em;
+      min-width: 0.7em;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .revealed {
+      color: #c2185b;
+      text-shadow: 0 0 8px rgba(194, 24, 91, 0.4);
+      animation: revealGlow 0.5s ease-out;
+    }
+
+    .hidden {
+      color: #f8bbd9;
+    }
+
+    .hint-char.space {
+      min-width: 0.7em;
+      color: transparent;
+      border: none;
+    }
+
+    @keyframes revealGlow {
+      0% {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+
+      50% {
+        transform: scale(1.2);
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Fixed input section - removed cursor manipulation */
+    .input-section {
+      margin-bottom: 25px;
+    }
+
+    .answer-input {
+      width: 100%;
+      padding: 18px;
+      font-size: 1.15rem;
+      border: 3px solid #f8bbd9;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.95);
+      transition: all 0.4s ease;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .answer-input:focus {
+      outline: none;
+      border-color: #e91e63;
+      background: white;
+      box-shadow: 0 0 20px rgba(233, 30, 99, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .answer-input:hover {
+      border-color: #e91e63;
+    }
+
+    .button-section {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      font-weight: bold;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transition: all 0.4s ease;
+      transform: translate(-50%, -50%);
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #e91e63, #c2185b);
+      color: white;
+      box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(45deg, #c2185b, #ad1457);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(233, 30, 99, 0.4);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #c2185b;
+      border: 3px solid #f06292;
+      box-shadow: 0 5px 15px rgba(240, 98, 146, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(240, 98, 146, 0.1);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(240, 98, 146, 0.3);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .completed-section {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .completed-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .chip {
+      background: linear-gradient(45deg, #e91e63, #f06292);
+      color: white;
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      box-shadow: 0 3px 10px rgba(233, 30, 99, 0.3);
+      animation: chipFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes chipFloat {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-3px);
+      }
+    }
+
+    .fireworks {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .firework {
+      position: absolute;
+      font-size: 45px;
+      animation: firework 2.5s ease-out forwards;
+    }
+
+    @keyframes firework {
+      0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.2) rotate(180deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1.8) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 35px;
+      color: #FFB6C1;
+      filter: drop-shadow(0 0 10px rgba(255, 182, 193, 0.8));
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(100vh) scale(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        transform: translateY(90vh) scale(1) rotate(180deg);
+        opacity: 0.8;
+      }
+
+      90% {
+        transform: translateY(-10vh) scale(1) rotate(540deg);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-20vh) scale(0) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .final-page {
+      text-align: center;
+      animation: fadeIn 2.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .final-title {
+      font-size: 3.5rem;
+      color: #c2185b;
+      margin-bottom: 25px;
+      text-shadow: 3px 3px 6px rgba(194, 24, 91, 0.3);
+      animation: heartbeat 2s ease-in-out infinite;
+    }
+
+    .keywords-section {
+      margin: 35px 0;
+    }
+
+    .keywords-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .keyword-chip {
+      background: linear-gradient(45deg, #e91e63, #f06292);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      animation: popIn 0.6s ease-out forwards;
+      transform: scale(0);
+      box-shadow: 0 5px 20px rgba(233, 30, 99, 0.4);
+    }
+
+    @keyframes popIn {
+      to {
+        transform: scale(1);
+      }
+    }
+
+    /* Romantic Greeting Card Styles */
+    .love-card {
+      max-width: 700px;
+      margin: 40px auto;
+      position: relative;
+      perspective: 1000px;
+      animation: cardAppear 2s ease-out;
+    }
+
+    .love-card-inner {
+      position: relative;
+      width: 100%;
+      height: auto;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      background: linear-gradient(145deg, #fff 0%, #ffe0e6 100%);
+      border-radius: 25px;
+      box-shadow: 0 25px 60px rgba(233, 30, 99, 0.3);
+      overflow: hidden;
+    }
+
+    .love-card::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      right: -8px;
+      bottom: -8px;
+      background: linear-gradient(45deg, #ff69b4, #ff1493, #dc143c, #b22222);
+      background-size: 400% 400%;
+      border-radius: 35px;
+      z-index: -1;
+      animation: gradientRotate 3s ease infinite;
+    }
+
+    @keyframes gradientRotate {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes cardAppear {
+      0% {
+        transform: perspective(1000px) rotateY(90deg) scale(0.8);
+        opacity: 0;
+      }
+
+      100% {
+        transform: perspective(1000px) rotateY(0deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #ff1493, #ff69b4);
+      color: white;
+      padding: 25px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+
+      50% {
+        transform: translate(-30%, -30%) rotate(180deg);
+      }
+    }
+
+    .card-header h3 {
+      font-size: 2.2rem;
+      margin: 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-body {
+      padding: 40px;
+      background: linear-gradient(145deg, #fff 0%, #ffe0e6 100%);
+      position: relative;
+    }
+
+    .card-body::before {
+      content: '💕';
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 3rem;
+      opacity: 0.1;
+      animation: heartPulse 3s ease-in-out infinite;
+    }
+
+    .card-body::after {
+      content: '💖';
+      position: absolute;
+      bottom: 20px;
+      left: 30px;
+      font-size: 2.5rem;
+      opacity: 0.1;
+      animation: heartPulse 3s ease-in-out infinite 1.5s;
+    }
+
+    @keyframes heartPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.1;
+      }
+
+      50% {
+        transform: scale(1.2);
+        opacity: 0.2;
+      }
+    }
+
+    .love-letter {
+      color: #424242;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      text-align: justify;
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .love-letter p {
+      margin-bottom: 20px;
+    }
+
+    .love-letter p:first-child {
+      color: #c2185b;
+      font-weight: bold;
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+    }
+
+    .love-letter p:last-child {
+      text-align: right;
+      font-weight: bold;
+      color: #e91e63;
+      font-size: 1.2rem;
+      margin-top: 30px;
+      text-indent: 0;
+    }
+
+    .card-footer {
+      background: linear-gradient(135deg, #ffe0e6, #ffb3ba);
+      padding: 20px;
+      text-align: center;
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+    }
+
+    .signature {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 1.5rem;
+      color: #c2185b;
+      font-style: italic;
+    }
+
+    .icons-section {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 35px 0;
+      font-size: 50px;
+    }
+
+    .icons-section span {
+      animation: iconBounce 2s ease-in-out infinite;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+    }
+
+    .icons-section span:nth-child(odd) {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes iconBounce {
+
+      0%,
+      20%,
+      50%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-10px);
+      }
+
+      60% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .secret-message {
+      color: #666;
+      font-style: italic;
+      opacity: 0.9;
+      margin-top: 25px;
+      font-size: 1.5rem;
+    }
+
+    .shake {
+      animation: shake 0.5s linear 0s 1;
+    }
+
+    @keyframes shake {
+      0% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-8px);
+      }
+
+      40% {
+        transform: translateX(8px);
+      }
+
+      60% {
+        transform: translateX(-6px);
+      }
+
+      80% {
+        transform: translateX(6px);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .wrong-flash {
+      box-shadow: 0 0 0 4px #ff5252 inset !important;
+      animation: wrongPulse 0.6s ease-out;
+    }
+
+    @keyframes wrongPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.02);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .title {
+        font-size: 1.5rem;
+      }
+
+      .final-title {
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+      }
+
+      .keyword-chip {
+        font-size: 1rem;
+        padding: 8px 16px;
+      }
+
+      .hint-display {
+        font-size: 1.4rem;
+        letter-spacing: 0.1em;
+        gap: 0.2em;
+      }
+
+      .love-card {
+        margin: 20px auto;
+      }
+
+      .card-body {
+        padding: 25px;
+      }
+
+      .progress-bar {
+        gap: 5px;
+      }
+
+      .progress-dot {
+        width: 16px;
+        height: 16px;
+      }
+
+      .card-header h3 {
+        font-size: 1.8rem;
+      }
+
+      .love-letter {
+        font-size: 1rem;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      top: 25px;
+      right: 25px;
+      background: #ffebee;
+      color: #c62828;
+      border: 3px solid #ef5350;
+      padding: 12px 18px;
+      border-radius: 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      z-index: 2000;
+      animation: toastSlide 0.4s ease-out;
+    }
+
+    @keyframes toastSlide {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* Photo Stack Style */
+    .photo-stack {
+      width: 100%;
+      max-width: 600px;
+      margin: 40px auto;
+      position: relative;
+      perspective: 1000px;
+    }
+
+    .stack-container {
+      position: relative;
+      width: 400px;
+      height: 300px;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    .photo-card {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      overflow: hidden;
+      border: 8px solid white;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.05) !important;
+      z-index: 10;
+      box-shadow: 0 15px 40px rgba(233, 30, 99, 0.3);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 85%;
+      object-fit: cover;
+    }
+
+    .photo-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: white;
+      padding: 8px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .stack-hint {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+      font-style: italic;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      20%,
+      50%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-5px);
+      }
+
+      60% {
+        transform: translateY(-3px);
+      }
+    }
+
+    /* Photo Gallery Popup */
+    .photo-gallery-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 9999;
+      backdrop-filter: blur(10px);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .gallery-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      color: white;
+    }
+
+    .gallery-title {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .gallery-close {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .gallery-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1);
+    }
+
+    .gallery-content {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-track {
+      width: 800%;
+      height: 100%;
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item {
+      width: 12.5%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .gallery-item img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .gallery-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      color: white;
+    }
+
+    .gallery-prev,
+    .gallery-next {
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .gallery-prev:hover,
+    .gallery-next:hover {
+      background: rgba(255, 105, 180, 0.3);
+      transform: scale(1.1);
+    }
+
+    .gallery-counter {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .gallery-thumbnails {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .gallery-thumbnail {
+      width: 60px;
+      height: 40px;
+      border-radius: 5px;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .gallery-thumbnail:hover,
+    .gallery-thumbnail.active {
+      opacity: 1;
+      border-color: #ff69b4;
+      transform: scale(1.1);
+    }
+
+    .gallery-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+      .stack-container {
+        width: 320px;
+        height: 240px;
+      }
+
+      .gallery-title {
+        font-size: 18px;
+      }
+
+      .gallery-thumbnails {
+        display: none;
+      }
+    }
+
+    .indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .indicator.active {
+      background: #fff;
+      transform: scale(1.2);
+    }
+
+    /* Placeholder for missing images */
+    .image-placeholder {
+      background: linear-gradient(135deg, #ffb3ba, #ffdfba);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: rgba(255, 255, 255, 0.8);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-hearts" id="floatingHearts"></div>
+  <div class="fireworks" id="fireworks"></div>
+
+  <div class="container">
+    <div id="gameContent">
+      <h1 class="title">💕 Đố vui kiếm quà 💕</h1>
+      <p class="subtitle">Giải mã những câu hỏi để nhận quà nào! 💝</p>
+      <div class="progress-bar" id="progressBar"></div>
+
+      <div class="puzzle-card" id="puzzleCard">
+        <div class="puzzle-number" id="puzzleNumber"></div>
+        <div class="question-card">
+          <div class="question-text" id="questionText"></div>
+        </div>
+
+        <div class="hint-section" id="hintSection">
+          <div class="hint-label">💡 Gợi ý:</div>
+          <div class="hint-display" id="hintDisplay"></div>
+        </div>
+
+        <div class="input-section"><input type="text" class="answer-input" id="answerInput"
+            placeholder="Nhập câu trả lời của em..." /></div>
+        <div class="button-section">
+          <button class="btn btn-primary" id="checkBtn">💖 Kiểm tra đáp án</button>
+          <button class="btn btn-secondary" id="hintBtn">💡 Gợi ý (<span id="hintCount">0</span>/3)</button>
+        </div>
+
+        <div class="completed-section" id="completedSection" style="display:none;">
+          <p style="color:#c2185b; font-weight:bold; margin-bottom:15px;">💝 Đã hoàn thành:</p>
+          <div class="completed-chips" id="completedChips"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="finalPage" style="display:none;">
+      <div class="final-page">
+        <h1 class="final-title">🎉 CHÚC MỪNG! 🎉</h1>
+        <p style="font-size:1.3rem; color:#c2185b; font-style: italic; margin-bottom:35px;">Em đã giải được tất cả câu
+          đố!</p>
+
+        <div class="keywords-section">
+          <h3 style="color:#ad1457; margin-bottom: 20px;">💝 Các từ khóa đã tìm được:</h3>
+          <div class="keywords-chips" id="finalKeywords"></div>
+        </div>
+
+        <div class="love-card" id="loveCard">
+          <div class="love-card-inner">
+            <div class="card-header">
+              <h3>💌 Ngọc 💌</h3>
+            </div>
+            <div class="card-body">
+              <div class="love-letter">
+                <p>Cảm ơn em vì đã cho anh cơ hội. Em là điều tuyệt vời trong cuộc đời anh, là món quà mà anh luôn
+                  trân trọng. Anh hy vọng chúng ta sẽ nắm tay nhau đi thật xa, cùng nhau bước qua những chặng đường dài
+                  để đến đích cuối cùng mang tên "Hạnh phúc".</p>
+                <p>Anh biết cuộc sống sẽ có lúc khó khăn, có lúc em mệt mỏi. Nhưng xin em nhớ rằng, bất cứ khi nào em
+                  cần, điều đầu tiên em hãy làm là gọi cho anh. Em có thể kể với anh tất cả mọi điều trên đời, từ những
+                  niềm vui nhỏ bé cho đến những nỗi buồn sâu kín. Dù đang bận rộn thế nào, anh vẫn sẽ lắng nghe em, bởi
+                  vì với anh, em luôn là một trong những người quan trọng nhất.</p>
+                <p>Hãy cùng nhau cố gắng, cùng nhau vun đắp để tình yêu này ngày một vững bền.</p>
+                <p>Yêu em 💕</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-stack" id="photoStack">
+          <div class="stack-container">
+            <div class="photo-card" data-index="0" style="transform: rotate(-2deg) translateY(0px);">
+              <img src="picture/1.JPEG" alt="Ảnh tình yêu 1"
+                onerror="this.parentNode.innerHTML='<div class=&quot;image-placeholder&quot;>💕</div>'">
+              <div class="photo-label">Kỷ niệm đầu tiên</div>
+            </div>
+            <div class="photo-card" data-index="1" style="transform: rotate(1deg) translateY(-8px);">
+              <img src="picture/2.JPEG" alt="Ảnh tình yêu 2"
+                onerror="this.parentNode.innerHTML='<div class=&quot;image-placeholder&quot;>💖</div>'">
+              <div class="photo-label">Những ngày đầu</div>
+            </div>
+            <div class="photo-card" data-index="2" style="transform: rotate(-1deg) translateY(-16px);">
+              <img src="picture/3.JPG" alt="Ảnh tình yêu 3"
+                onerror="this.parentNode.innerHTML='<div class=&quot;image-placeholder&quot;>💝</div>'">
+              <div class="photo-label">Hạnh phúc bên nhau</div>
+            </div>
+            <div class="photo-card" data-index="3" style="transform: rotate(2deg) translateY(-24px);">
+              <img src="picture/4.JPG" alt="Ảnh tình yêu 4"
+                onerror="this.parentNode.innerHTML='<div class=&quot;image-placeholder&quot;>💗</div>'">
+              <div class="photo-label">Cùng khám phá</div>
+            </div>
+            <div class="photo-card" data-index="4" style="transform: rotate(-1.5deg) translateY(-32px);">
+              <img src="picture/5.jpg" alt="Ảnh tình yêu 5"
+                onerror="this.parentNode.innerHTML='<div class=&quot;image-placeholder&quot;>💓</div>'">
+              <div class="photo-label">Những chuyến đi</div>
+            </div>
+            <div class="photo-card" data-index="5" style="transform: rotate(1.5deg) translateY(-40px);">
+              <img src="picture/6.jpg" alt="Ảnh tình yêu 6"
+                onerror="this.parentNode.innerHTML='<div class=&quot;image-placeholder&quot;>💘</div>'">
+              <div class="photo-label">Tình yêu ngọt ngào</div>
+            </div>
+            <div class="photo-card" data-index="6" style="transform: rotate(-0.5deg) translateY(-48px);">
+              <img src="picture/7.JPG" alt="Ảnh tình yêu 7"
+                onerror="this.parentNode.innerHTML='<div class=&quot;image-placeholder&quot;>💞</div>'">
+              <div class="photo-label">Khoảnh khắc đẹp</div>
+            </div>
+            <div class="photo-card" data-index="7" style="transform: rotate(1deg) translateY(-56px);">
+              <img src="picture/8.JPG" alt="Ảnh tình yêu 8"
+                onerror="this.parentNode.innerHTML='<div class=&quot;image-placeholder&quot;>💟</div>'">
+              <div class="photo-label">Yêu em mãi mãi</div>
+            </div>
+          </div>
+          <div class="stack-hint">Click vào ảnh để xem gallery 📸</div>
+        </div>
+
+        <!-- Photo Gallery Popup -->
+        <div class="photo-gallery-overlay" id="photoGallery" style="display: none;">
+          <div class="gallery-container">
+            <div class="gallery-header">
+              <div class="gallery-title">Kỷ niệm của chúng ta</div>
+              <button class="gallery-close" id="galleryClose">×</button>
+            </div>
+            <div class="gallery-content">
+              <div class="gallery-track" id="galleryTrack">
+                <!-- Photos will be populated by JavaScript -->
+              </div>
+            </div>
+            <div class="gallery-nav">
+              <button class="gallery-prev" id="galleryPrev">‹</button>
+              <div class="gallery-counter" id="galleryCounter">1 / 8</div>
+              <button class="gallery-next" id="galleryNext">›</button>
+            </div>
+            <div class="gallery-thumbnails" id="galleryThumbnails">
+              <!-- Thumbnails will be populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <div class="icons-section">
+          <span style="color:#e91e63;">💕</span>
+          <span style="color:#f06292;">✨</span>
+          <span style="color:#ff69b4;">💖</span>
+          <span style="color:#f06292;">✨</span>
+          <span style="color:#e91e63;">💕</span>
+        </div>
+        <h3 class="secret-message">Phần quà của em ... 💝</h3>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const puzzles = [
+      { keyword: 'Cảm ơn', question: 'Khi một người giúp đỡ ta, ta sẽ nói gì để bày tỏ lòng biết ơn?', answer: 'cảm ơn' },
+      { keyword: 'Hạnh phúc', question: 'Từ nào diễn tả trạng thái cảm xúc tích cực, khi con người cảm thấy hài lòng với mọi thứ xung quanh mình?', answer: 'hạnh phúc' },
+      { keyword: 'Gọi', question: 'Khi muốn trò chuyện với người thân ở xa, cách nhanh nhất để kết nối là gì?', answer: 'gọi' },
+      { keyword: 'Lắng nghe', question: 'Hành động nào là nền tảng của giao tiếp hiệu quả, giúp ta thấu hiểu người khác sâu sắc hơn?', answer: 'lắng nghe' },
+      { keyword: 'Tuyệt vời', question: 'Cảm xúc gì khi ta xem xong một bộ phim hay hoặc kết thúc một chuyến du lịch đầy kỷ niệm?', answer: 'tuyệt vời' },
+      { keyword: 'Yêu', question: 'Hai người nắm tay đi dạo, tim đập loạn xạ… đó là gì?', answer: 'yêu' },
+      { keyword: 'Khó khăn', question: 'Từ nào được dùng để miêu tả những trở ngại, thử thách lớn mà ta phải vượt qua để đạt được mục tiêu?', answer: 'khó khăn' },
+      { keyword: 'Chặng đường', question: 'Từ nào được dùng để chỉ một phần cụ thể trong một hành trình, dù là hành trình của cuộc đời hay một chuyến đi thực tế?', answer: 'chặng đường' },
+      { keyword: 'Quan trọng', question: 'Khi muốn nhấn mạnh tầm ảnh hưởng hay sự cần thiết của một người, ta thường dùng từ gì?', answer: 'quan trọng' },
+      { keyword: 'Thương', question: 'Từ nào vừa diễn tả tình yêu nhưng lại mang theo cả sự quan tâm, lo lắng và trân trọng sâu sắc?', answer: 'thương' }
+    ];
+
+    let currentPuzzle = 0, hints = [], completedAnswers = [], gameCompleted = false, sfxEnabled = true, bgmPlaying = false;
+
+    // ===== AudioKit =====
+    const AudioKit = (function () {
+      let ctx;
+      let bgmAudio = null; // For background music file
+
+      const ensure = () => {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        return ctx;
+      };
+      const now = () => ensure().currentTime;
+
+      function tone(f, d = 0.2, t = 'sine', g = 0.06) {
+        const c = ensure(), o = c.createOscillator(), ga = c.createGain();
+        o.type = t; o.frequency.value = f;
+        ga.gain.setValueAtTime(0, now());
+        ga.gain.linearRampToValueAtTime(g, now() + 0.01);
+        ga.gain.exponentialRampToValueAtTime(0.0001, now() + d);
+        o.connect(ga).connect(c.destination);
+        o.start(); o.stop(now() + d + 0.02);
+      }
+
+      function chord(freqs = [261.63, 329.63, 392.00], d = 1.2, t = 'sine', g = 0.045) {
+        const c = ensure(), ga = c.createGain();
+        ga.gain.value = 0.0001; ga.connect(c.destination);
+        const st = now();
+        freqs.forEach(f => {
+          const o = c.createOscillator();
+          o.type = t; o.frequency.value = f;
+          o.connect(ga); o.start(st); o.stop(st + d);
+        });
+        ga.gain.setValueAtTime(0.0001, st);
+        ga.gain.exponentialRampToValueAtTime(g, st + 0.1);
+        ga.gain.exponentialRampToValueAtTime(0.0001, st + d);
+      }
+
+      function arpeggio(seq = [[523.25, 0.18], [659.25, 0.18], [783.99, 0.25], [1046.5, 0.35]], delay = 0) {
+        let t = now() + delay;
+        seq.forEach(p => {
+          tone(p[0], p[1], 'triangle', 0.07);
+          t += p[1] * 0.9;
+        });
+      }
+
+      function buzzer() {
+        const c = ensure(), o = c.createOscillator(), g = c.createGain();
+        o.type = 'square';
+        const t = now();
+        o.frequency.setValueAtTime(180, t);
+        o.frequency.linearRampToValueAtTime(120, t + 0.25);
+        g.gain.setValueAtTime(0.08, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+        o.connect(g).connect(c.destination);
+        o.start(t); o.stop(t + 0.4);
+      }
+
+      function startBgm() {
+        try {
+          if (bgmAudio) {
+            bgmAudio.pause();
+            bgmAudio = null;
+          }
+
+          bgmAudio = new Audio('music.mp3');
+          bgmAudio.loop = true;
+          bgmAudio.volume = 0.3; // Set volume to 30%
+
+          // Handle loading and playing
+          bgmAudio.addEventListener('canplaythrough', () => {
+            console.log('Background music loaded and ready to play');
+          });
+
+          bgmAudio.addEventListener('error', (e) => {
+            console.log('Could not load music.mp3 - Using fallback synthetic music instead...');
+            fallbackBgm();
+          });
+
+          bgmAudio.load();
+          bgmPlaying = true;
+
+        } catch (error) {
+          console.log('Error setting up background music:', error);
+          fallbackBgm();
+        }
+      }
+
+      // Function to actually play the music after user interaction
+      function playBgmAfterInteraction() {
+        if (bgmAudio && bgmPlaying) {
+          bgmAudio.play().catch(e => {
+            console.log('Could not play music file, using fallback music');
+            fallbackBgm();
+          });
+        } else if (bgmPlaying) {
+          fallbackBgm();
+        }
+      }
+
+      function fallbackBgm() {
+        try {
+          const c = ensure();
+          const g = c.createGain();
+          g.gain.value = 0.03;
+          g.connect(c.destination);
+          const base = [261.63, 329.63, 392.00];
+          function pad(f) {
+            const o = c.createOscillator();
+            o.type = 'sine';
+            o.frequency.value = f;
+            o.connect(g);
+            o.start();
+            return o;
+          }
+          const oscillators = base.map(pad);
+
+          (function breathe() {
+            if (!bgmPlaying) return;
+            const ct = now();
+            g.gain.cancelScheduledValues(ct);
+            g.gain.setValueAtTime(g.gain.value, ct);
+            g.gain.linearRampToValueAtTime(0.02, ct + 2);
+            g.gain.linearRampToValueAtTime(0.04, ct + 4);
+            setTimeout(breathe, 2000);
+          })();
+        } catch (e) {
+          console.log('Even fallback music failed:', e);
+        }
+      }
+
+      function stopBgm() {
+        if (bgmAudio) {
+          bgmAudio.pause();
+          bgmAudio.currentTime = 0;
+          bgmAudio = null;
+        }
+        bgmPlaying = false;
+      }
+
+      function finalFanfare() {
+        chord([392.00, 493.88, 659.25], 0.8, 'triangle', 0.06);
+        setTimeout(() => {
+          arpeggio([[523.25, 0.18], [659.25, 0.18], [783.99, 0.22], [1046.5, 0.35]]);
+        }, 120);
+        setTimeout(() => {
+          chord([523.25, 659.25, 783.99], 1.2, 'sine', 0.06);
+        }, 450);
+      }
+
+      return { tone, chord, arpeggio, buzzer, startBgm, stopBgm, finalFanfare, playBgmAfterInteraction };
+    })();
+
+    const quips = [
+      "Ôi không! Cupid bắn trượt mục tiêu rồi 💘",
+      "Gần đúng rồi đó, thêm chút nữa nha! 💕",
+      "Sai nhẹ thôi 💓",
+      "Thử lại đi em! 💖",
+      "Đáp án đang chơi trốn tìm với em đấy! ✨"
+    ];
+
+    function updateProgressBar() {
+      const bar = document.getElementById('progressBar');
+      bar.innerHTML = '';
+      for (let i = 0; i < puzzles.length; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'progress-dot ' + (i < currentPuzzle ? 'completed' : (i === currentPuzzle ? 'current' : 'pending'));
+        bar.appendChild(dot);
+      }
+    }
+
+    function loadPuzzle() {
+      if (currentPuzzle >= puzzles.length) {
+        showFinalPage();
+        return;
+      }
+      const p = puzzles[currentPuzzle];
+      document.getElementById('puzzleNumber').textContent = 'Câu ' + (currentPuzzle + 1) + ' / ' + puzzles.length;
+      document.getElementById('questionText').textContent = p.question;
+
+      const answerInput = document.getElementById('answerInput');
+      const checkBtn = document.getElementById('checkBtn');
+      const hintBtn = document.getElementById('hintBtn');
+
+      // Reset input state and auto-focus
+      answerInput.value = '';
+      answerInput.disabled = false;
+      checkBtn.disabled = true;
+      hintBtn.disabled = false;
+
+      // Auto focus input so user can type immediately
+      setTimeout(() => {
+        answerInput.focus();
+      }, 100);
+
+      // Reset hints
+      hints = [];
+      document.getElementById('hintCount').textContent = '0';
+
+      updateHintDisplay();
+      updateCompletedSection();
+    }
+
+    function generateHint() {
+      const answer = puzzles[currentPuzzle].answer;
+      const avail = [];
+      for (let i = 0; i < answer.length; i++) {
+        if (answer[i] === ' ') continue;
+        const has = hints.some(h => h.position === i);
+        if (!has) avail.push(i);
+      }
+      if (avail.length > 0 && hints.length < 3) {
+        const pos = avail[Math.floor(Math.random() * avail.length)];
+        hints.push({ position: pos, character: answer[pos] });
+        updateHintDisplay();
+      }
+    }
+
+    function updateHintDisplay() {
+      const display = document.getElementById('hintDisplay');
+      const count = document.getElementById('hintCount');
+      count.textContent = hints.length;
+
+      const answer = puzzles[currentPuzzle].answer;
+      const frag = document.createDocumentFragment();
+
+      for (let i = 0; i < answer.length; i++) {
+        const span = document.createElement('span');
+        const hint = hints.find(h => h.position === i);
+        if (answer[i] === ' ') {
+          span.className = 'hint-char space';
+          span.innerHTML = '&nbsp;';
+        } else if (hint) {
+          span.className = 'hint-char revealed';
+          span.textContent = hint.character;
+        } else {
+          span.className = 'hint-char hidden';
+          span.textContent = '_';
+        }
+        frag.appendChild(span);
+      }
+      display.innerHTML = '';
+      display.appendChild(frag);
+    }
+
+    function toast(msg) {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 1600);
+    }
+
+    function wrongEffects() {
+      const input = document.getElementById('answerInput');
+      const card = document.getElementById('puzzleCard');
+      input.classList.add('wrong-flash');
+      card.classList.add('shake');
+      setTimeout(() => {
+        input.classList.remove('wrong-flash');
+        card.classList.remove('shake');
+      }, 500);
+      toast(quips[Math.floor(Math.random() * quips.length)]);
+      if (sfxEnabled) AudioKit.buzzer();
+    }
+
+    function correctEffects() {
+      if (sfxEnabled) {
+        AudioKit.arpeggio();
+        AudioKit.chord([261.63, 329.63, 392.00], 0.7, 'sine', 0.05);
+      }
+      showFireworks();
+    }
+
+    function checkAnswer() {
+      const user = document.getElementById('answerInput').value.toLowerCase().trim();
+      const correct = puzzles[currentPuzzle].answer;
+
+      // Try to activate audio context on first user interaction
+      try {
+        AudioKit.playBgmAfterInteraction();
+      } catch (e) { }
+
+      if (user === correct) {
+        completedAnswers.push(puzzles[currentPuzzle].keyword);
+        correctEffects();
+
+        setTimeout(() => {
+          currentPuzzle++;
+          if (currentPuzzle < puzzles.length) {
+            updateProgressBar();
+            loadPuzzle();
+          } else {
+            if (sfxEnabled) {
+              AudioKit.finalFanfare();
+            }
+            showFinalPage();
+          }
+        }, 1200);
+      } else {
+        wrongEffects();
+      }
+    }
+
+    function showFireworks() {
+      const container = document.getElementById('fireworks');
+      const colors = ['#FF1493', '#FF69B4', '#FFB6C1', '#FF6347', '#DA70D6'];
+
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          const fw = document.createElement('div');
+          fw.className = 'firework';
+          fw.textContent = ['💖', '💕', '💝', '💗', '💓'][Math.floor(Math.random() * 5)];
+          fw.style.left = Math.random() * 100 + '%';
+          fw.style.top = Math.random() * 100 + '%';
+          fw.style.color = colors[i % colors.length];
+          container.appendChild(fw);
+
+          setTimeout(() => {
+            if (container.contains(fw)) container.removeChild(fw);
+          }, 2000);
+        }, i * 200);
+      }
+    }
+
+    function createFloatingHearts() {
+      const container = document.getElementById('floatingHearts');
+      setInterval(() => {
+        if (gameCompleted) {
+          const h = document.createElement('div');
+          h.className = 'floating-heart';
+          h.textContent = ['💖', '💕', '💝', '💗', '💓', '💘', '💞', '💟'][Math.floor(Math.random() * 8)];
+          h.style.left = Math.random() * 100 + '%';
+          h.style.animationDelay = Math.random() * 2 + 's';
+          container.appendChild(h);
+
+          setTimeout(() => {
+            if (container.contains(h)) container.removeChild(h);
+          }, 5000);
+        }
+      }, 1000);
+    }
+
+    function updateCompletedSection() {
+      const section = document.getElementById('completedSection');
+      const chips = document.getElementById('completedChips');
+
+      if (completedAnswers.length > 0) {
+        section.style.display = 'block';
+        chips.innerHTML = '';
+        completedAnswers.forEach(ans => {
+          const chip = document.createElement('div');
+          chip.className = 'chip';
+          chip.textContent = ans;
+          chips.appendChild(chip);
+        });
+      } else {
+        section.style.display = 'none';
+      }
+    }
+
+    // Photo Stack Gallery
+    let currentGalleryIndex = 0;
+    const photos = [
+      { src: 'picture/1.JPEG', label: 'Kỷ niệm đầu tiên' },
+      { src: 'picture/2.JPEG', label: 'Những ngày đầu' },
+      { src: 'picture/3.JPG', label: 'Hạnh phúc bên nhau' },
+      { src: 'picture/4.JPG', label: 'Cùng khám phá' },
+      { src: 'picture/5.jpg', label: 'Những chuyến đi' },
+      { src: 'picture/6.jpg', label: 'Tình yêu ngọt ngào' },
+      { src: 'picture/7.JPG', label: 'Khoảnh khắc đẹp' },
+      { src: 'picture/8.JPG', label: 'Yêu em mãi mãi' }
+    ];
+
+    function initPhotoStack() {
+      const photoCards = document.querySelectorAll('.photo-card');
+      const gallery = document.getElementById('photoGallery');
+
+      // Click to open gallery
+      photoCards.forEach((card, index) => {
+        card.addEventListener('click', () => {
+          currentGalleryIndex = index;
+          openGallery();
+        });
+      });
+
+      // Gallery controls
+      document.getElementById('galleryClose').addEventListener('click', closeGallery);
+      document.getElementById('galleryPrev').addEventListener('click', () => {
+        currentGalleryIndex = (currentGalleryIndex - 1 + photos.length) % photos.length;
+        updateGallery();
+      });
+      document.getElementById('galleryNext').addEventListener('click', () => {
+        currentGalleryIndex = (currentGalleryIndex + 1) % photos.length;
+        updateGallery();
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (gallery.style.display !== 'none') {
+          switch (e.key) {
+            case 'Escape':
+              closeGallery();
+              break;
+            case 'ArrowLeft':
+              document.getElementById('galleryPrev').click();
+              break;
+            case 'ArrowRight':
+              document.getElementById('galleryNext').click();
+              break;
+          }
+        }
+      });
+    }
+
+    function openGallery() {
+      const gallery = document.getElementById('photoGallery');
+      const track = document.getElementById('galleryTrack');
+      const thumbnails = document.getElementById('galleryThumbnails');
+
+      // Populate gallery items
+      track.innerHTML = '';
+      thumbnails.innerHTML = '';
+
+      photos.forEach((photo, index) => {
+        // Main gallery item
+        const item = document.createElement('div');
+        item.className = 'gallery-item';
+        item.innerHTML = `<img src="${photo.src}" alt="${photo.label}" onerror="this.src='data:image/svg+xml,<svg xmlns=\\"http://www.w3.org/2000/svg\\" width=\\"200\\" height=\\"200\\"><text y=\\"50%\\" x=\\"50%\\" text-anchor=\\"middle\\" dy=\\".3em\\" font-size=\\"60\\">💕</text></svg>'">`;
+        track.appendChild(item);
+
+        // Thumbnail
+        const thumb = document.createElement('div');
+        thumb.className = 'gallery-thumbnail';
+        thumb.innerHTML = `<img src="${photo.src}" alt="${photo.label}">`;
+        thumb.addEventListener('click', () => {
+          currentGalleryIndex = index;
+          updateGallery();
+        });
+        thumbnails.appendChild(thumb);
+      });
+
+      gallery.style.display = 'block';
+      updateGallery();
+
+      // Auto advance every 4 seconds
+      startGalleryAutoAdvance();
+    }
+
+    function closeGallery() {
+      document.getElementById('photoGallery').style.display = 'none';
+      stopGalleryAutoAdvance();
+    }
+
+    function updateGallery() {
+      const track = document.getElementById('galleryTrack');
+      const counter = document.getElementById('galleryCounter');
+      const thumbnails = document.querySelectorAll('.gallery-thumbnail');
+
+      track.style.transform = `translateX(-${currentGalleryIndex * 12.5}%)`;
+      counter.textContent = `${currentGalleryIndex + 1} / ${photos.length}`;
+
+      thumbnails.forEach((thumb, index) => {
+        thumb.classList.toggle('active', index === currentGalleryIndex);
+      });
+    }
+
+    let galleryInterval;
+
+    function startGalleryAutoAdvance() {
+      stopGalleryAutoAdvance();
+      galleryInterval = setInterval(() => {
+        currentGalleryIndex = (currentGalleryIndex + 1) % photos.length;
+        updateGallery();
+      }, 4000);
+    }
+
+    function stopGalleryAutoAdvance() {
+      if (galleryInterval) {
+        clearInterval(galleryInterval);
+      }
+    }
+
+    function showFinalPage() {
+      gameCompleted = true;
+      document.getElementById('gameContent').style.display = 'none';
+      document.getElementById('finalPage').style.display = 'block';
+
+      const finalKeywords = document.getElementById('finalKeywords');
+      completedAnswers.forEach((ans, i) => {
+        setTimeout(() => {
+          const chip = document.createElement('div');
+          chip.className = 'keyword-chip';
+          chip.textContent = ans;
+          chip.style.animationDelay = i * 0.2 + 's';
+          finalKeywords.appendChild(chip);
+        }, i * 300);
+      });
+
+      showFireworks();
+      setInterval(showFireworks, 7000);
+
+      // Initialize photo stack
+      setTimeout(() => {
+        initPhotoStack();
+      }, 1000);
+
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', function () {
+      const checkBtn = document.getElementById('checkBtn');
+      const hintBtn = document.getElementById('hintBtn');
+      const answerInput = document.getElementById('answerInput');
+
+      updateProgressBar();
+      loadPuzzle();
+      createFloatingHearts();
+
+      // Initially disable the check button until user types
+      checkBtn.disabled = true;
+
+      checkBtn.addEventListener('click', checkAnswer);
+
+      hintBtn.addEventListener('click', () => {
+        generateHint();
+        // Try to activate audio context when user clicks hint
+        try {
+          AudioKit.playBgmAfterInteraction();
+        } catch (e) { }
+      });
+
+      answerInput.addEventListener('keypress', e => {
+        if (e.key === 'Enter') checkAnswer();
+      });
+
+      answerInput.addEventListener('input', e => {
+        checkBtn.disabled = !e.target.value.trim();
+        // Try to activate audio context when user types
+        try {
+          AudioKit.playBgmAfterInteraction();
+        } catch (e) { }
+      });
+
+      // Make sure input is always enabled and focusable
+      answerInput.disabled = false;
+      answerInput.readOnly = false;
+      answerInput.style.pointerEvents = 'auto';
+
+      // Auto-focus input when clicking anywhere on the page
+      document.addEventListener('click', function (e) {
+        // Don't focus if clicking on buttons or other interactive elements
+        if (e.target.tagName !== 'BUTTON' && !e.target.classList.contains('indicator')) {
+          setTimeout(() => {
+            answerInput.focus();
+          }, 10);
+        }
+      });
+
+      // Auto-focus when pressing any key
+      document.addEventListener('keydown', function (e) {
+        // Only focus for letter/number keys, not special keys
+        if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
+          answerInput.focus();
+        }
+      });
+
+      // Prevent input from losing focus
+      answerInput.addEventListener('blur', function () {
+        setTimeout(() => {
+          answerInput.focus();
+        }, 10);
+      });
+
+      // Focus input after everything loads
+      setTimeout(() => {
+        answerInput.focus();
+      }, 500);
+
+      // Initialize audio
+      try {
+        AudioKit.startBgm();
+      } catch (e) {
+        console.log('Audio context needs user interaction');
+      }
+    });
+  </script>
+</body>
+
+</html>
